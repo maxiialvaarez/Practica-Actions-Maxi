@@ -1,0 +1,17 @@
+name: Comprobación básica del repositorio
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener los archivos
+        uses: actions/checkout@v6
+
+      - name: Comprobar los archivos básicos
+        run: |
+          test -f README.md
+          test -f ENUNCIAT.md
