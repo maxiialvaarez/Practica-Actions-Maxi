@@ -1,0 +1,16 @@
+name: Ejecución manual
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mensaje:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar mensaje
+        run: echo "Workflow ejecutado correctamente"
+
+      - name: Mostrar usuario y rama
+        run: |
+          echo "Ejecutado por: ${{ github.actor }}"
+          echo "Rama: ${{ github.ref_name }}"
